@@ -200,9 +200,11 @@ A visitor encounters a clean, uncluttered interface that feels luxurious and mod
 - **FR-003**: Page MUST display the "Why Choose Us" section with four value pillars: Integrity, Expertise, Client-Centric Approach, Sustainability
 - **FR-004**: Page MUST display the "Industries We Serve" section with four target industries: Civic & Commercial, Power & Renewable Energy, Heavy Industry, Telecommunications
 - **FR-005**: Page MUST display a CTA/contact section with: email (info@per.com.pk), phone (03000320737), and address (409-E Jubilee Town, Lahore, Pakistan)
-- **FR-006**: Page MUST include functional social media links that open in new tabs: Instagram, LinkedIn, Facebook
+- **FR-006**: Page MUST include functional social media links for Instagram, LinkedIn, and Facebook (external link behavior governed by FR-029)
 - **FR-007**: Page MUST include a sticky navigation bar with the PER logo/brand name and smooth-scroll anchor links to key sections
 - **FR-008**: Page MUST be fully responsive across mobile (320px+), tablet (768px+), and desktop (1024px+) breakpoints
+
+> **Design Note (D2 clarification)**: FR-005 (Contact section) provides the full CTA experience with all contact methods. FR-011 (Footer) provides a brief contact summary and navigation links. Both intentionally display contact info to maximize conversion touchpoints — the Footer is a quick-reference, the Contact section is the primary conversion target.
 - **FR-009**: Page MUST include a company introduction paragraph: "Where innovation and expertise come together to redefine engineering excellence..."
 - **FR-010**: Page MUST include subtle scroll-triggered entrance animations for sections and cards
 - **FR-011**: Footer MUST include quick links (Home, Services, Contact, Join Us), services directory, and social media icons
@@ -218,7 +220,7 @@ A visitor encounters a clean, uncluttered interface that feels luxurious and mod
 - **FR-019**: Page MUST include a `robots.txt` and XML `sitemap.xml` file for crawler discoverability
 - **FR-020**: Page MUST use semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`) for crawler-friendly structure
 - **FR-021**: All internal anchor links MUST use descriptive, keyword-relevant text (no "click here" links)
-- **FR-022**: Page MUST include hreflang tag if targeting both English and Urdu-speaking audiences (default: English)
+- ~~**FR-022**: REMOVED — hreflang tag is not applicable for this English-only single-page site. Re-evaluate when Urdu content is added.~~
 - **FR-023**: Page URL structure MUST be clean (no query parameters for the landing page)
 
 **Security & Performance Requirements**

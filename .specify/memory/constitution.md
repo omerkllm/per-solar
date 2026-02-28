@@ -160,9 +160,9 @@ deployment on Vercel.
   deployments)
 - **Image Optimization**: Next.js `<Image>` component with WebP/AVIF
 - **Font Loading**: `next/font` for zero-layout-shift font delivery
-- **SEO Tooling**: next-sitemap, JSON-LD structured data, meta tags
-  via Next.js Metadata API
-- **Security**: Vercel security headers via `next.config.js`, CSP,
+- **SEO Tooling**: Native App Router `robots.ts`/`sitemap.ts`, JSON-LD
+  structured data, meta tags via Next.js Metadata API
+- **Security**: Vercel security headers via `next.config.ts`, CSP,
   HSTS, X-Frame-Options
 
 ## Development Workflow & Quality Gates
@@ -206,4 +206,4 @@ Quality gates that MUST pass before any phase is considered complete:
 - Any complexity or deviation from these principles MUST be justified
   in a Complexity Tracking table within the relevant plan document
 
-**Version**: 1.0.0 | **Ratified**: 2026-02-28 | **Last Amended**: 2026-02-28
+**Version**: 1.0.1 | **Ratified**: 2026-02-28 | **Last Amended**: 2026-02-28
