@@ -19,20 +19,20 @@
 
 **Purpose**: Project initialization, tooling, and base configuration per plan.md Phase 1
 
-- [ ] T001 Initialize Next.js 15 project with App Router, TypeScript, and Tailwind CSS in project root using `npx create-next-app@latest ./`
-- [ ] T002 Configure `tsconfig.json` with strict mode, path aliases (`@/` → `src/`), and Next.js 15 recommended settings
-- [ ] T003 [P] Configure `next.config.ts` with security headers (CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS) per seo-contract.md Section 6
-- [ ] T004 [P] Set up Tailwind CSS design system tokens in `src/app/globals.css` using `@theme` directive — define color palette (background: #0a0f1c/#111827, surface: #1e293b, text: #f8fafc/#94a3b8, accent: #f59e0b/#eab308), typography scale, and spacing units per research.md Decision 9
-- [ ] T005 [P] Configure Inter font via `next/font/google` in `src/app/layout.tsx` with display swap and variable font weights (400, 500, 600, 700)
-- [ ] T006 [P] Create TypeScript interfaces in `src/types/index.ts` for all entities: Service, Industry, ValuePillar, ContactChannel, SocialLink, NavItem per data-model.md
-- [ ] T007 [P] Create content data constants in `src/lib/constants.ts` — all 8 services, 4 industries, 4 value pillars, 6 contact channels, 3 social links, 5 nav items with data sourced from spec.md and data-model.md
-- [ ] T008 [P] Create SEO metadata configuration in `src/lib/metadata.ts` — title tag, meta description, canonical URL, Open Graph tags, Twitter Card tags per seo-contract.md Sections 1–3
-- [ ] T009 [P] Create JSON-LD structured data generators in `src/lib/structured-data.ts` — Organization, LocalBusiness, and Service schemas per seo-contract.md Section 4
-- [ ] T010 [P] Create `src/app/robots.ts` exporting robots metadata per seo-contract.md Section 7
-- [ ] T011 [P] Create `src/app/sitemap.ts` exporting sitemap metadata per seo-contract.md Section 8
-- [ ] T012 Set up root `src/app/layout.tsx` with global metadata export (from lib/metadata.ts), Inter font class application, JSON-LD script injection (from lib/structured-data.ts), Tailwind globals import, and semantic `<html>` + `<body>` structure
-- [ ] T013 Create base `src/app/page.tsx` with placeholder content and static metadata export, verify `npm run build` succeeds with zero errors
-- [ ] T014 Run verification: `npm run build` passes, `npm run lint` passes, dev server starts at localhost:3000, TypeScript strict mode active with no errors
+- [x] T001 Initialize Next.js 15 project with App Router, TypeScript, and Tailwind CSS in project root using `npx create-next-app@latest ./`
+- [x] T002 Configure `tsconfig.json` with strict mode, path aliases (`@/` → `src/`), and Next.js 15 recommended settings
+- [x] T003 [P] Configure `next.config.ts` with security headers (CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS) per seo-contract.md Section 6
+- [x] T004 [P] Set up Tailwind CSS design system tokens in `src/app/globals.css` using `@theme` directive — define color palette (background: #0a0f1c/#111827, surface: #1e293b, text: #f8fafc/#94a3b8, accent: #f59e0b/#eab308), typography scale, and spacing units per research.md Decision 9
+- [x] T005 [P] Configure Inter font via `next/font/google` in `src/app/layout.tsx` with display swap and variable font weights (400, 500, 600, 700)
+- [x] T006 [P] Create TypeScript interfaces in `src/types/index.ts` for all entities: Service, Industry, ValuePillar, ContactChannel, SocialLink, NavItem per data-model.md
+- [x] T007 [P] Create content data constants in `src/lib/constants.ts` — all 8 services, 4 industries, 4 value pillars, 6 contact channels, 3 social links, 5 nav items with data sourced from spec.md and data-model.md
+- [x] T008 [P] Create SEO metadata configuration in `src/lib/metadata.ts` — title tag, meta description, canonical URL, Open Graph tags, Twitter Card tags per seo-contract.md Sections 1–3
+- [x] T009 [P] Create JSON-LD structured data generators in `src/lib/structured-data.ts` — Organization, LocalBusiness, and Service schemas per seo-contract.md Section 4
+- [x] T010 [P] Create `src/app/robots.ts` exporting robots metadata per seo-contract.md Section 7
+- [x] T011 [P] Create `src/app/sitemap.ts` exporting sitemap metadata per seo-contract.md Section 8
+- [x] T012 Set up root `src/app/layout.tsx` with global metadata export (from lib/metadata.ts), Inter font class application, JSON-LD script injection (from lib/structured-data.ts), Tailwind globals import, and semantic `<html>` + `<body>` structure
+- [x] T013 Create base `src/app/page.tsx` with placeholder content and static metadata export, verify `npm run build` succeeds with zero errors
+- [x] T014 Run verification: `npm run build` passes, `npm run lint` passes, dev server starts at localhost:3000, TypeScript strict mode active with no errors
 
 **Checkpoint**: Foundation ready — project builds and runs with correct fonts, colors, metadata, structured data, and security headers configured. All user story implementation can now begin.
 
