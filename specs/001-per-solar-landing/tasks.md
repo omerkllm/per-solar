@@ -48,11 +48,11 @@
 
 ### Implementation for User Story 1
 
-- [ ] T015 [US1] Create `src/components/ui/SectionWrapper.tsx` — reusable section container with semantic `<section>` element, section ID prop, consistent padding/max-width, and optional background variant prop
-- [ ] T016 [US1] Create `src/components/ui/AnimatedEntry.tsx` — Intersection Observer wrapper component that applies fade-in + slide-up CSS transition on viewport entry, with configurable delay and threshold props
-- [ ] T017 [US1] Create `src/components/sections/Hero.tsx` — full-viewport height hero section with: H1 containing "Photon Engineering Realm" (per seo-contract.md heading hierarchy), tagline "Realm Beyond Possible", value proposition paragraph (FR-009), primary CTA button "Get a Free Consultation" linking to #contact, scroll-down indicator animation, dark gradient background per research.md Decision 9
-- [ ] T018 [US1] Integrate Hero.tsx into `src/app/page.tsx` as the first section
-- [ ] T019 [US1] Verify Phase 2: hero renders full-screen on desktop/tablet/mobile, CTA button is clickable, H1 is present in DOM, text is readable on all viewports (320px–2560px), animations are subtle (fade/slide only), no horizontal overflow
+- [x] T015 [US1] Create `src/components/ui/SectionWrapper.tsx` — reusable section container with semantic `<section>` element, section ID prop, consistent padding/max-width, and optional background variant prop
+- [x] T016 [US1] Create `src/components/ui/AnimatedEntry.tsx` — Intersection Observer wrapper component that applies fade-in + slide-up CSS transition on viewport entry, with configurable delay and threshold props
+- [x] T017 [US1] Create `src/components/sections/Hero.tsx` — full-viewport height hero section with: H1 containing "Photon Engineering Realm" (per seo-contract.md heading hierarchy), tagline "Realm Beyond Possible", value proposition paragraph (FR-009), primary CTA button "Get a Free Consultation" linking to #contact, scroll-down indicator animation, dark gradient background per research.md Decision 9
+- [x] T018 [US1] Integrate Hero.tsx into `src/app/page.tsx` as the first section
+- [x] T019 [US1] Verify Phase 2: hero renders full-screen on desktop/tablet/mobile, CTA button is clickable, H1 is present in DOM, text is readable on all viewports (320px–2560px), animations are subtle (fade/slide only), no horizontal overflow
 
 **Checkpoint**: User Story 1 is fully functional — visitors see a premium hero section with PER branding and CTA.
 
@@ -70,10 +70,10 @@
 
 ### Implementation for User Story 6
 
-- [ ] T020 [US6] Create `src/components/layout/Navbar.tsx` — sticky/fixed navigation bar with: PER logo/brand text, nav links from constants.ts NavItem[] data (Home, Services, Why Us, Industries, Contact), smooth-scroll `onClick` handler using `scrollIntoView({ behavior: 'smooth' })`, transparent-to-solid background transition on scroll, responsive hamburger menu toggle for mobile (< 768px), `<nav>` semantic element, all anchor links with descriptive text (FR-021)
-- [ ] T021 [US6] Create `src/components/layout/Footer.tsx` — footer with: quick links (Home, Services, Contact, Join Us), services directory listing all 8 services, social media icon links (Instagram, LinkedIn, Facebook) opening in new tabs with `rel="noopener noreferrer"` (FR-006, FR-029), `<footer>` semantic element, CTA text "Build your dream project with PER", email/phone/address display
-- [ ] T022 [US6] Integrate Navbar.tsx and Footer.tsx into `src/app/layout.tsx` wrapping the `{children}` content, ensure Navbar renders above `<main>` and Footer below
-- [ ] T023 [US6] Verify Phase 3: navbar is sticky on scroll, all nav links smooth-scroll to correct anchors, hamburger menu works on mobile, footer links are functional, social links open in new tabs, no horizontal overflow
+- [x] T020 [US6] Create `src/components/layout/Navbar.tsx` — sticky/fixed navigation bar with: PER logo/brand text, nav links from constants.ts NavItem[] data (Home, Services, Why Us, Industries, Contact), smooth-scroll `onClick` handler using `scrollIntoView({ behavior: 'smooth' })`, transparent-to-solid background transition on scroll, responsive hamburger menu toggle for mobile (< 768px), `<nav>` semantic element, all anchor links with descriptive text (FR-021)
+- [x] T021 [US6] Create `src/components/layout/Footer.tsx` — footer with: quick links (Home, Services, Contact, Join Us), services directory listing all 8 services, social media icon links (Instagram, LinkedIn, Facebook) opening in new tabs with `rel="noopener noreferrer"` (FR-006, FR-029), `<footer>` semantic element, CTA text "Build your dream project with PER", email/phone/address display
+- [x] T022 [US6] Integrate Navbar.tsx and Footer.tsx into `src/app/layout.tsx` wrapping the `{children}` content, ensure Navbar renders above `<main>` and Footer below
+- [x] T023 [US6] Verify Phase 3: navbar is sticky on scroll, all nav links smooth-scroll to correct anchors, hamburger menu works on mobile, footer links are functional, social links open in new tabs, no horizontal overflow
 
 **Checkpoint**: User Story 6 is functional — visitors can navigate between sections via sticky navbar.
 

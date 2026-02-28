@@ -2,12 +2,15 @@
  * PER Landing Page — Root Layout
  * T005: Inter font via next/font/google
  * T012: Global metadata, JSON-LD, semantic structure
+ * T022 [US6]: Navbar + Footer integration
  */
 
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { siteMetadata } from "@/lib/metadata";
 import { generateAllStructuredData } from "@/lib/structured-data";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,7 +41,9 @@ export default function RootLayout({
         ))}
       </head>
       <body className="antialiased">
-        {children}
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );
