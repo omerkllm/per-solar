@@ -7,11 +7,11 @@ export default function About() {
     const phoneChannel = CONTACT_CHANNELS.find((c) => c.type === "phone");
 
     return (
-        <section id="about" className="relative w-full bg-[#0A1118] text-white overflow-hidden pt-28 pb-16 md:pt-40 md:pb-24 flex items-center min-h-[50vh]">
+        <section id="about" className="relative z-20 -mt-[2px] w-full bg-[#0A1118] text-white overflow-hidden pt-28 pb-16 md:pt-40 md:pb-24 flex items-center min-h-[50vh]">
             {/* Custom Top Drop SVG Overlay */}
-            <div className="absolute top-0 left-0 w-full h-[40px] sm:h-[50px] md:h-[70px] z-10">
-                <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="w-full h-full fill-white relative top-[-1px]">
-                    <path d="M0,0 H100 V10 H85 C82,10 78,0 75,0 H25 C22,0 18,10 15,10 H0 Z" />
+            <div className="absolute top-[0px] left-0 w-full h-[40px] sm:h-[50px] md:h-[70px] z-10 text-white">
+                <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="w-full h-full fill-current">
+                    <path d="M0,-2 H100 V10 H85 C82,10 78,0 75,0 H25 C22,0 18,10 15,10 H0 Z" />
                 </svg>
             </div>
 

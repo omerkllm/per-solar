@@ -69,25 +69,25 @@ export default function WhyUs() {
                 <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                     {activeValue.subPoints.map((point, i) => (
                         <AnimatedEntry key={`${activeId}-${i}`} delay={i * 100} className="w-full">
-                            <div className="group relative w-full h-[200px] lg:h-[240px] border border-black/10 flex flex-col justify-between p-5 md:p-6 overflow-hidden bg-white hover:bg-[#F5F6F8] transition-colors cursor-pointer">
+                            <div tabIndex={0} className="group relative w-full h-[200px] lg:h-[240px] border border-black/10 flex flex-col justify-between p-5 md:p-6 overflow-hidden bg-white hover:bg-[#F5F6F8] focus:bg-[#F5F6F8] active:bg-[#F5F6F8] transition-colors cursor-pointer outline-none">
 
                                 {/* Image Overlay (if point.image is provided in future) */}
                                 {point.image && (
-                                    <Image src={point.image} alt={point.title} fill className="object-cover opacity-0 group-hover:opacity-100 transition-opacity z-0" />
+                                    <Image src={point.image} alt={point.title} fill className="object-cover opacity-0 group-hover:opacity-100 group-focus:opacity-100 group-active:opacity-100 transition-opacity z-0" />
                                 )}
 
                                 {/* Title */}
-                                <h4 className={`text-xl sm:text-2xl font-medium leading-[1.1] max-w-[85%] relative z-10 transition-colors ${point.image ? "group-hover:text-white" : "text-black"}`} style={{ letterSpacing: "-0.08em" }}>
+                                <h4 className={`text-xl sm:text-2xl font-medium leading-[1.1] max-w-[85%] relative z-10 transition-colors ${point.image ? "group-hover:text-white group-focus:text-white group-active:text-white" : "text-black"}`} style={{ letterSpacing: "-0.08em" }}>
                                     {point.title}
                                 </h4>
 
                                 {/* Bottom Code */}
-                                <div className={`text-[10px] sm:text-[11px] text-right uppercase tracking-[0.2em] whitespace-pre-line relative z-10 transition-colors ${point.image ? "group-hover:text-white/70" : "text-[#9A9EA6]"}`}>
+                                <div className={`text-[10px] sm:text-[11px] text-right uppercase tracking-[0.2em] whitespace-pre-line relative z-10 transition-colors ${point.image ? "group-hover:text-white/70 group-focus:text-white/70 group-active:text-white/70" : "text-[#9A9EA6]"}`}>
                                     {point.code}
                                 </div>
 
                                 {/* Hover Icon (Decorative Arrow) */}
-                                <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none z-10 ${point.image ? "text-white" : "text-black"}`}>
+                                <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 group-focus:opacity-30 group-active:opacity-30 transition-opacity duration-300 pointer-events-none z-10 ${point.image ? "text-white" : "text-black"}`}>
                                     <Image src="/images/arrow-next.svg" alt="Arrow" width={40} height={40} className="object-contain" />
                                 </div>
                             </div>

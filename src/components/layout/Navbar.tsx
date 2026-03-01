@@ -16,6 +16,17 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    useEffect(() => {
+        if (isMobileMenuOpen) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "auto";
+        }
+        return () => {
+            document.body.style.overflow = "auto";
+        };
+    }, [isMobileMenuOpen]);
+
     const handleNavClick = (
         e: React.MouseEvent<HTMLAnchorElement>,
         href: string
@@ -30,7 +41,7 @@ export default function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 h-[72px] ${isScrolled ? "bg-white border-b border-black/5" : "bg-transparent"
+            className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 h-[72px] ${isScrolled && !isMobileMenuOpen ? "bg-white border-b border-black/5" : "bg-transparent"
                 }`}
             aria-label="Main navigation"
         >
@@ -48,7 +59,7 @@ export default function Navbar() {
                             width={160}
                             height={40}
                             priority
-                            className={`h-8 md:h-9 lg:h-10 w-auto object-contain transition-all duration-300 ${isScrolled ? "invert contrast-200" : ""
+                            className={`h-8 md:h-9 lg:h-10 w-auto object-contain transition-all duration-300 ${isScrolled && !isMobileMenuOpen ? "invert contrast-200" : ""
                                 }`}
                         />
                     </a>
@@ -89,39 +100,40 @@ export default function Navbar() {
                     aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isMobileMenuOpen}
                 >
-                    <span className={`block h-[2px] w-6 transition-all duration-300 ${isMobileMenuOpen ? "translate-y-2.5 rotate-45" : ""} ${isScrolled ? "bg-black" : "bg-white"}`} />
-                    <span className={`block h-[2px] w-6 transition-all duration-300 ${isMobileMenuOpen ? "opacity-0" : ""} ${isScrolled ? "bg-black" : "bg-white"}`} />
-                    <span className={`block h-[2px] w-6 transition-all duration-300 ${isMobileMenuOpen ? "-translate-y-2 -rotate-45" : ""} ${isScrolled ? "bg-black" : "bg-white"}`} />
+                    <span className={`block h-[2px] w-6 transition-all duration-300 ${isMobileMenuOpen ? "translate-y-2.5 rotate-45" : ""} ${isScrolled && !isMobileMenuOpen ? "bg-black" : "bg-white"}`} />
+                    <span className={`block h-[2px] w-6 transition-all duration-300 ${isMobileMenuOpen ? "opacity-0" : ""} ${isScrolled && !isMobileMenuOpen ? "bg-black" : "bg-white"}`} />
+                    <span className={`block h-[2px] w-6 transition-all duration-300 ${isMobileMenuOpen ? "-translate-y-2 -rotate-45" : ""} ${isScrolled && !isMobileMenuOpen ? "bg-black" : "bg-white"}`} />
                 </button>
             </div>
 
-            {/* Mobile Menu */}
-            <div className={`absolute top-[72px] right-0 left-0 overflow-hidden transition-all duration-300 md:hidden bg-[#E5E6E4] border-b border-black/10 shadow-lg ${isMobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}>
-                <div className="px-8 py-6">
-                    <ul className="flex flex-col gap-4">
-                        {NAV_ITEMS.map((item) => (
-                            <li key={item.href}>
-                                <a
-                                    href={item.href}
-                                    onClick={(e) => handleNavClick(e, item.href)}
-                                    className="block text-base font-semibold text-[#333] transition-colors hover:text-[#111]"
-                                >
-                                    {item.label}
-                                </a>
-                            </li>
-                        ))}
-                        <li className="pt-2">
+            {/* Mobile Menu (Full Screen Overlay) */}
+            <div className={`fixed inset-0 -z-10 transition-all duration-400 md:hidden bg-[#0A1118] flex flex-col justify-center px-12 ${isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}>
+                <ul className="flex flex-col gap-6">
+                    {NAV_ITEMS.map((item) => (
+                        <li key={item.href}>
                             <a
-                                href="#contact"
-                                onClick={(e) => handleNavClick(e, "#contact")}
-                                className="inline-flex w-full justify-between items-center text-sm font-semibold text-[#111] border border-black/10 p-4"
+                                href={item.href}
+                                onClick={(e) => handleNavClick(e, item.href)}
+                                className="block text-3xl font-light text-white transition-opacity hover:opacity-70"
+                                style={{ letterSpacing: "-0.05em" }}
                             >
-                                <span>Contact Us</span>
-                                <span>→</span>
+                                {item.label}
                             </a>
                         </li>
-                    </ul>
-                </div>
+                    ))}
+                    <li className="pt-8 mt-4 border-t border-white/10">
+                        <a
+                            href="#contact"
+                            onClick={(e) => handleNavClick(e, "#contact")}
+                            className="inline-flex items-center text-xl font-light text-white transition-opacity hover:opacity-70"
+                            style={{ letterSpacing: "-0.05em" }}
+                        >
+                            <span className="font-light mr-4 text-3xl text-white/50 tracking-normal">{"["}</span>
+                            Contact Us
+                            <span className="font-light ml-4 text-3xl text-white/50 tracking-normal">{"]"}</span>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </nav>
     );
