@@ -44,8 +44,8 @@ export default function Footer() {
                 <div className="grid gap-12 md:grid-cols-3 lg:grid-cols-4">
                     {/* Brand Column */}
                     <div className="lg:col-span-1">
-                        <a href="#hero" className="mb-4 inline-block text-xl font-bold tracking-tight text-text-primary">
-                            PER<span className="text-accent">.</span>
+                        <a href="#hero" className="mb-4 inline-block text-xl font-bold tracking-tight text-text-primary hover:opacity-80 transition-opacity">
+                            PER<span className="text-text-secondary">.</span>
                         </a>
                         <p className="mb-6 text-sm leading-relaxed text-text-muted">
                             {COMPANY.tagline}
@@ -60,7 +60,7 @@ export default function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={social.label}
-                                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-bg-surface text-text-muted transition-all hover:bg-accent hover:text-bg-primary"
+                                    className="flex h-9 w-9 items-center justify-center rounded-none bg-bg-surface text-text-muted transition-all hover:bg-text-secondary hover:text-bg-primary"
                                 >
                                     <SocialIcon platform={social.platform} />
                                 </a>
@@ -78,7 +78,7 @@ export default function Footer() {
                                 <li key={link.href}>
                                     <a
                                         href={link.href}
-                                        className="text-sm text-text-muted transition-colors hover:text-accent"
+                                        className="text-sm text-text-muted transition-colors hover:text-text-primary"
                                     >
                                         {link.label}
                                     </a>
@@ -97,7 +97,7 @@ export default function Footer() {
                                 <li key={service.id}>
                                     <a
                                         href="#services"
-                                        className="text-sm text-text-muted transition-colors hover:text-accent"
+                                        className="text-sm text-text-muted transition-colors hover:text-text-primary"
                                     >
                                         {service.title.replace(" Solutions", "")}
                                     </a>
@@ -119,7 +119,7 @@ export default function Footer() {
                                         {...(channel.type !== "address"
                                             ? {}
                                             : { target: "_blank", rel: "noopener noreferrer" })}
-                                        className="flex items-start gap-2 text-sm text-text-muted transition-colors hover:text-accent"
+                                        className="flex items-start gap-2 text-sm text-text-muted transition-colors hover:text-text-primary"
                                     >
                                         <span className="mt-0.5 shrink-0">{channel.icon}</span>
                                         <span>{channel.value}</span>
@@ -131,13 +131,13 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row">
+                <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 md:flex-row">
                     <p className="text-xs text-text-muted">
                         © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
                     </p>
                     <p className="text-xs text-text-muted">
                         Build your dream project with{" "}
-                        <span className="font-medium text-accent">{COMPANY.shortName}</span>
+                        <span className="font-medium text-text-primary">{COMPANY.shortName}</span>
                     </p>
                 </div>
             </div>

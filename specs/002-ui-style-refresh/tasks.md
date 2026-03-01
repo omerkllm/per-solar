@@ -13,21 +13,21 @@ The strategy is Section-by-Section iterative updates, beginning with global desi
 **Goal**: Establish the base design tokens (colors, typography nuances, border radii, shadows) across the entire website inherited by all components.
 **Independent Test**: Root CSS variables and Tailwind configuration updated without breaking any DOM. Verification via browser dev tools.
 
-- [ ] T001 [US1] Apply base root variables for colors, typography, and spacing in `src/app/globals.css`
-- [ ] T002 [US1] Update global design tokens and theme extensions in `tailwind.config.ts`
-- [ ] T003 [US1] Run a smoke test to ensure global UI tokens have populated successfully across the entire site without breaking layout.
+- [x] T001 [US1] Apply base root variables for colors, typography, and spacing in `src/app/globals.css`
+- [x] T002 [US1] Update global design tokens and theme extensions in `tailwind.config.ts`
+- [x] T003 [US1] Run a smoke test to ensure global UI tokens have populated successfully across the entire site without breaking layout.
 
 ## Phase 2: Section-by-Section Refresh (User Story 2 - P2)
 
 **Goal**: Seamlessly update each structural section to reflect the new UI style.
 **Independent Test**: Visually inspect each section independently to ensure updated spacing, background colors, card borders, and responsive design match the screenshot provided for that section.
 
-- [ ] T004 [US2] Update stylistic logic (gradients, typography classes, spacing) for the `src/components/layout/Navbar.tsx` component
-- [ ] T005 [US2] Apply visual styling to the Hero component matching the new aesthetic (e.g., text-shadow, tracking, image overlays) inside `src/app/page.tsx`
-- [ ] T006 [P] [US2] Update padding, border radii, background colors, and typography within `src/components/sections/Services.tsx`
-- [ ] T007 [P] [US2] Standardize hover animations, borders, and shadows on the `src/components/ui/ServiceCard.tsx` 
-- [ ] T008 [P] [US2] Refine the 2-column layout spacing, visual pillars, and backgrounds found in `src/components/sections/WhyUs.tsx`
-- [ ] T009 [P] [US2] Align the aesthetic of industry grids and hover states within `src/components/sections/Industries.tsx`
+- [x] T004 [US2] Update stylistic logic (gradients, typography classes, spacing) for the `src/components/layout/Navbar.tsx` component
+- [x] T005 [US2] Apply visual styling to the Hero component matching the new aesthetic (e.g., text-shadow, tracking, image overlays) inside `src/app/page.tsx`
+- [x] T006 [P] [US2] Update padding, border radii, background colors, and typography within `src/components/sections/Services.tsx`
+- [x] T007 [P] [US2] Standardize hover animations, borders, and shadows on the `src/components/ui/ServiceCard.tsx` 
+- [x] T008 [P] [US2] Refine the 2-column layout spacing, visual pillars, and backgrounds found in `src/components/sections/WhyUs.tsx`
+- [x] T009 [P] [US2] Align the aesthetic of industry grids and hover states within `src/components/sections/Industries.tsx`
 - [ ] T010 [P] [US2] Update component padding and text styling for `src/components/sections/About.tsx`
 - [ ] T011 [P] [US2] Refine input/form/text styles within `src/components/sections/Contact.tsx`
 - [ ] T012 [P] [US2] Update link color hierarchies and spacing in `src/components/layout/Footer.tsx`

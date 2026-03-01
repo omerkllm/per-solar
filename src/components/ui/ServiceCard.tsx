@@ -13,16 +13,16 @@ interface ServiceCardProps {
 export default function ServiceCard({ service, index }: ServiceCardProps) {
     return (
         <div
-            className="group rounded-xl border border-border bg-bg-surface p-6 transition-all duration-300 hover:border-accent/30 hover:bg-bg-surface-hover hover:shadow-lg hover:shadow-accent/5"
+            className="group rounded-none border border-white/5 bg-bg-surface p-8 transition-all duration-300 hover:border-white/20 hover:bg-white/5"
             style={{ animationDelay: `${index * 80}ms` }}
         >
             {/* Icon */}
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-2xl transition-colors group-hover:bg-accent/20">
+            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-none bg-white/5 text-2xl text-text-primary transition-colors group-hover:bg-white/10">
                 {service.icon}
             </div>
 
             {/* Title */}
-            <h3 className="mb-2 text-lg font-semibold text-text-primary transition-colors group-hover:text-accent">
+            <h3 className="mb-3 text-xl font-bold tracking-tight text-text-primary transition-colors group-hover:text-white">
                 {service.title}
             </h3>
 

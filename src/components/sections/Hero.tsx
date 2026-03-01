@@ -1,82 +1,87 @@
-/**
- * Hero — Full-viewport hero section with PER brand identity
- * T017 [US1]: H1, tagline, value proposition, CTA, scroll indicator
- * Per seo-contract.md heading hierarchy: H1 = company name
- */
-
-import { COMPANY } from "@/lib/constants";
-
 export default function Hero() {
     return (
-        <section
-            id="hero"
-            className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center"
-        >
-            {/* Gradient background */}
+        <section id="hero" className="relative flex flex-col w-full min-h-screen text-[#111] overflow-hidden">
+            {/* Full Background Image spanning entire section */}
             <div
-                className="absolute inset-0 -z-10"
+                className="absolute inset-0 z-0 bg-cover bg-center"
                 style={{
-                    background:
-                        "radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%), linear-gradient(180deg, #0a0f1c 0%, #111827 100%)",
+                    backgroundImage: "url('/images/hero-bg.jpg')",
+                    backgroundPosition: "center bottom",
                 }}
-            />
-
-            {/* Content */}
-            <div className="animate-fade-in-up max-w-4xl">
-                {/* Tagline badge */}
-                <div className="mb-6 inline-flex items-center rounded-full border border-accent/20 bg-accent/5 px-4 py-1.5">
-                    <span className="text-sm font-medium tracking-wide text-accent">
-                        {COMPANY.tagline}
-                    </span>
-                </div>
-
-                {/* H1 — Primary keyword + company name */}
-                <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight text-text-primary md:text-6xl lg:text-7xl">
-                    Engineering{" "}
-                    <span className="text-accent">Excellence</span>
-                    <br />
-                    For A Brighter Tomorrow
-                </h1>
-
-                {/* Value proposition */}
-                <p className="mx-auto mb-4 max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl">
-                    {COMPANY.valueProposition}
-                </p>
-
-                <p className="mx-auto mb-10 max-w-xl text-base text-text-muted">
-                    {COMPANY.introduction.substring(0, 120)}...
-                </p>
-
-                {/* CTA Buttons */}
-                <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center rounded-lg bg-accent px-8 py-3.5 text-base font-semibold text-bg-primary transition-all hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/20"
-                    >
-                        Get a Free Consultation
-                    </a>
-                    <a
-                        href="#services"
-                        className="inline-flex items-center rounded-lg border border-border-hover px-8 py-3.5 text-base font-medium text-text-primary transition-all hover:border-accent/40 hover:bg-bg-surface"
-                    >
-                        Explore Services
-                    </a>
-                </div>
+            >
+                {/* Subtle overlay to ensure text contrast without destroying the natural image colors */}
+                <div className="absolute inset-0 bg-black/20" />
             </div>
 
-            {/* Scroll indicator */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+            {/* Navbar overlap spacer */}
+            <div className="h-[72px] w-full shrink-0" />
+
+            {/* Top Half: Grid container */}
+            <div className="relative z-10 flex flex-col w-full flex-1 justify-center pt-0 md:pt-[4vh] pb-4 md:pb-[4vh]">
+
+                {/* Horizontal Divider Line TOP */}
+                <div className="w-full h-[1px] bg-white opacity-30 lg:opacity-20 block"></div>
+
+                <div className="w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row relative">
+                    {/* Desktop Vertical Divider Line */}
+                    <div className="absolute left-[60%] top-0 bottom-0 w-[1px] bg-white/20 hidden lg:block"></div>
+
+                    {/* Mobile Outer Vertical Divider Lines */}
+                    <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-white opacity-30 lg:opacity-20 block lg:hidden"></div>
+                    <div className="absolute right-6 top-0 bottom-0 w-[1px] bg-white opacity-30 lg:opacity-20 block lg:hidden"></div>
+
+                    {/* Orange Intersections */}
+                    <div className="absolute left-[60%] -top-[1px] w-1.5 h-1.5 bg-[#E65C00] -translate-x-[2px] hidden lg:block"></div>
+                    <div className="absolute left-[60%] -bottom-[1px] w-1.5 h-1.5 bg-[#E65C00] -translate-x-[2px] hidden lg:block"></div>
+
+                    {/* Left Column (Heading - Fluidly scales size to perfectly fit inside vertical lines without breaking) */}
+                    <div className="flex w-full lg:w-[60%] items-start px-10 lg:px-12 py-8 lg:py-16 overflow-hidden">
+                        <h1 className="text-[clamp(2.5rem,11.5vw,4rem)] leading-[0.9] sm:text-[4.5rem] md:text-6xl lg:text-[6rem] xl:text-[7.5rem] font-light lg:leading-[0.85] text-white break-normal" style={{ letterSpacing: "-0.08em" }}>
+                            Engineering<br />Excellence
+                        </h1>
+                    </div>
+
+                    {/* Mobile Center Horizontal Divider Line */}
+                    <div className="w-full h-[1px] bg-white opacity-30 lg:opacity-20 block lg:hidden object-bottom"></div>
+
+                    {/* Right Column (Text - vertically centered, matching padding) */}
+                    <div className="flex flex-col w-full lg:w-[40%] justify-center items-start px-10 lg:px-12 py-8 lg:py-16">
+                        <p
+                            className="text-[19px] sm:text-[21px] md:text-lg lg:text-[18px] xl:text-[20px] leading-[1.3] font-light text-white"
+                            style={{ letterSpacing: "-0.08em" }}
+                        >
+                            High-performance engineering solutions that can be used for the production of civic, commercial, heavy-duty machinery, and renewable infrastructure.
+                        </p>
+
+                        {/* Downward Arrow Icon Textual/SVG */}
+                        <div className="mt-8 md:mt-12 flex items-center font-light text-white" style={{ letterSpacing: "-0.08em" }}>
+                            <span className="text-2xl tracking-normal mr-3">[</span>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M7 7l10 10M17 7v10H7" />
+                            </svg>
+                            <span className="text-2xl tracking-normal ml-3">]</span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Horizontal Divider Line BOTTOM */}
+                <div className="w-full h-[1px] bg-white opacity-30 lg:opacity-20 block"></div>
+            </div>
+
+            {/* Bottom area: Explore Services CTA */}
+            <div className="relative z-10 w-full pb-6 pt-4 px-8 lg:px-12 flex justify-start items-center shrink-0">
                 <a
                     href="#services"
-                    aria-label="Scroll to services section"
-                    className="flex flex-col items-center gap-2 text-text-muted transition-colors hover:text-accent"
+                    className="group flex items-center gap-4 text-sm font-light text-white transition-opacity hover:opacity-70"
+                    style={{ letterSpacing: "-0.08em" }}
                 >
-                    <span className="text-xs font-medium uppercase tracking-widest">
-                        Scroll
+                    <span className="text-xl font-light text-white opacity-80 transition-opacity group-hover:opacity-100 tracking-normal">
+                        [
                     </span>
-                    <div className="h-8 w-5 rounded-full border-2 border-current p-0.5">
-                        <div className="mx-auto h-2 w-1 animate-bounce rounded-full bg-current" />
-                    </div>
+                    Explore Services
+                    <span className="text-xl font-light text-white opacity-80 transition-opacity group-hover:opacity-100 tracking-normal">
+                        ]
+                    </span>
                 </a>
             </div>
         </section>

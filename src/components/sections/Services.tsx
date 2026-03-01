@@ -15,13 +15,13 @@ export default function Services() {
             <AnimatedEntry>
                 {/* Section Header */}
                 <div className="mb-12 text-center">
-                    <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-accent">
+                    <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-text-secondary">
                         What We Do
                     </span>
-                    <h2 className="text-3xl font-bold tracking-tight text-text-primary md:text-4xl">
+                    <h2 className="mb-6 text-4xl font-extrabold tracking-tighter text-text-primary md:text-5xl">
                         Our Services
                     </h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-text-secondary">
+                    <p className="mx-auto max-w-2xl text-base leading-relaxed text-text-secondary">
                         From harnessing solar power to ensuring safety and comfort, we
                         deliver cutting-edge engineering solutions across 8 core
                         disciplines.
