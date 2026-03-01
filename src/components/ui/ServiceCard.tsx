@@ -10,7 +10,7 @@ interface ServiceCardProps {
 export default function ServiceCard({ service, index }: ServiceCardProps) {
     return (
         <div
-            className="group relative flex flex-col items-center justify-center p-8 transition-all duration-300 border-b border-black/10 sm:border-r sm:[&:nth-child(2n)]:border-r-0 hover:border-transparent cursor-pointer flex-grow min-h-[300px]"
+            className="group relative flex flex-col items-center justify-center p-6 transition-all duration-300 border-b border-black/10 sm:border-r sm:[&:nth-child(2n)]:border-r-0 hover:border-transparent cursor-pointer flex-grow min-h-[200px]"
             style={{ animationDelay: `${index * 50}ms` }}
         >
             {/* Hover Background - Expands perfectly to cover borders */}
@@ -33,7 +33,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
             </div>
 
             {/* Hover Content (Learn More) */}
-            <div className="absolute bottom-10 left-0 right-0 z-10 flex justify-center opacity-0 transition-all duration-300 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 text-[#0A1118]">
+            <div className="absolute bottom-6 left-0 right-0 z-10 flex justify-center opacity-0 transition-all duration-300 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 text-[#0A1118]">
                 <span className="text-sm font-light tracking-[-0.08em] flex items-center gap-4">
                     <span className="text-xl font-light">{"["}</span>
                     Learn more

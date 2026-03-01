@@ -28,8 +28,8 @@ export default function Stats() {
 
                     {/* Stat 2 (Middle Box - Connected Top-to-Bottom Borders) */}
                     <div className="flex flex-col relative pt-12 pb-12 md:pb-20 md:px-10 md:border-x border-black/10 border-b md:border-b-0 text-center md:text-left">
-                        <h2 className="text-[6.5rem] sm:text-[8rem] md:text-[5.5rem] lg:text-[7rem] xl:text-[9.5rem] leading-[0.85] font-light tracking-[-0.08em] mb-4 md:mb-8">
-                            15
+                        <h2 className="text-[6.5rem] sm:text-[8rem] md:text-[5.5rem] lg:text-[7rem] xl:text-[9.5rem] leading-[0.85] font-light tracking-[-0.08em] mb-4 md:mb-8 text-[#F0753E]">
+                            15+
                         </h2>
                         <p
                             className="text-lg xl:text-xl leading-[1.1] font-normal mx-auto md:mx-0 max-w-[280px]"

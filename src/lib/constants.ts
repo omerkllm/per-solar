@@ -99,6 +99,12 @@ export const VALUES: ValuePillar[] = [
         description:
             "We deliver honest, ethical, and transparent services — building trust through every project we undertake.",
         icon: "🛡️",
+        subPoints: [
+            { title: "Transparent Operations", code: "PER: INT/OPR\nREV: 01" },
+            { title: "Ethical Standards", code: "PER: INT/ETH\nREV: 02" },
+            { title: "Honest Client Relations", code: "PER: INT/CLR\nREV: 01" },
+            { title: "Regulatory Compliance", code: "PER: INT/REG\nREV: 03" },
+        ]
     },
     {
         id: "expertise",
@@ -106,6 +112,12 @@ export const VALUES: ValuePillar[] = [
         description:
             "Our team upholds global standards, bringing innovative solutions backed by deep engineering knowledge.",
         icon: "🎯",
+        subPoints: [
+            { title: "Global Standards", code: "PER: EXP/GLS\nREV: 04" },
+            { title: "Innovative Solutions", code: "PER: EXP/INN\nREV: 02" },
+            { title: "Deep Domain Knowledge", code: "PER: EXP/DDK\nREV: 01" },
+            { title: "Continuous Learning", code: "PER: EXP/CNL\nREV: 03" },
+        ]
     },
     {
         id: "client-centric",
@@ -113,6 +125,12 @@ export const VALUES: ValuePillar[] = [
         description:
             "We build long-term relationships by prioritizing our clients' needs and delivering tailored solutions.",
         icon: "🤝",
+        subPoints: [
+            { title: "Tailored Solutions", code: "PER: CLT/TLS\nREV: 01" },
+            { title: "Long-term Partnerships", code: "PER: CLT/LTP\nREV: 05" },
+            { title: "Proactive Support", code: "PER: CLT/PRO\nREV: 02" },
+            { title: "Needs Prioritization", code: "PER: CLT/NDP\nREV: 01" },
+        ]
     },
     {
         id: "sustainability",
@@ -120,6 +138,12 @@ export const VALUES: ValuePillar[] = [
         description:
             "We champion eco-friendly practices, integrating sustainable engineering into every project.",
         icon: "🌱",
+        subPoints: [
+            { title: "Eco-friendly Practices", code: "PER: SUS/ECO\nREV: 02" },
+            { title: "Resource Efficiency", code: "PER: SUS/RES\nREV: 01" },
+            { title: "Green Technologies", code: "PER: SUS/GRN\nREV: 04" },
+            { title: "Carbon Footprint Reduction", code: "PER: SUS/CFR\nREV: 03" },
+        ]
     },
 ];
 
@@ -133,23 +157,27 @@ export const INDUSTRIES: Industry[] = [
         title: "Civic & Commercial",
         description:
             "Offices, retail spaces, residential complexes, and cultural centers.",
+        tags: ["Offices", "Retail spaces", "Residential complexes", "Cultural centers"]
     },
     {
         id: "power-renewable",
         title: "Power & Renewable Energy",
         description:
             "Power generation, transmission, and distribution infrastructure.",
+        tags: ["Power generation", "Transmission", "Distribution infrastructure"]
     },
     {
         id: "heavy-industry",
         title: "Heavy Industry",
         description:
             "Food processing, pharmaceuticals, and material handling facilities.",
+        tags: ["Food processing", "Pharmaceuticals", "Material handling facilities"]
     },
     {
         id: "telecommunications",
         title: "Telecommunications",
         description: "Data centers and infrastructure cabling solutions.",
+        tags: ["Data centers", "Infrastructure cabling"]
     },
 ];
 
