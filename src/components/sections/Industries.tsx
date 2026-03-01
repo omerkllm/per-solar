@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { INDUSTRIES } from "@/lib/constants";
 import AnimatedEntry from "@/components/ui/AnimatedEntry";
 
@@ -87,7 +88,7 @@ export default function Industries() {
 
                                 <button className="flex items-center justify-center p-2 hover:bg-[#F5F6F8] transition-colors cursor-pointer group">
                                     <span className="text-xl font-light text-black/50 group-hover:text-black mr-2">{"["}</span>
-                                    <img src="/images/arrow-next.svg" alt="View" className="w-6 h-6 object-contain opacity-50 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 group-hover:translate-y-1" />
+                                    <Image src="/images/arrow-next.svg" alt="View" width={24} height={24} className="object-contain opacity-50 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 group-hover:translate-y-1" />
                                     <span className="text-xl font-light text-black/50 group-hover:text-black ml-2">{"]"}</span>
                                 </button>
                             </div>
@@ -99,17 +100,16 @@ export default function Industries() {
                 {/* Right Side: Image */}
                 <div className="w-full lg:w-[45%] xl:w-[40%] h-[400px] lg:h-auto lg:min-h-[75vh] relative border-l border-black/10 flex-grow bg-[#EAECEF]">
                     <AnimatedEntry key={`img-${activeIndustry.id}`} className="absolute inset-0 w-full h-full">
-                        <img
+                        <Image
                             src={`/images/industry-${activeIndustry.id}.jpg`}
                             alt={activeIndustry.title}
-                            className="absolute inset-0 w-full h-full object-cover"
+                            fill
+                            className="object-cover"
                             onError={(e) => {
                                 const target = e.target as HTMLImageElement;
                                 if (target.src.includes('.jpg')) {
-                                    // Try PNG first if JPG fails
                                     target.src = `/images/industry-${activeIndustry.id}.png`;
                                 } else if (target.src.includes('.png')) {
-                                    // Native fallback if BOTH specific JPG and PNG fail
                                     target.src = '/images/why-us-hero.jpg';
                                 }
                             }}

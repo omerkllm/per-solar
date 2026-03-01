@@ -1,4 +1,5 @@
 import { SERVICES, INDUSTRIES, VALUES, SOCIAL_LINKS, CONTACT_CHANNELS, COMPANY } from "@/lib/constants";
+import Image from "next/image";
 
 function SocialIcon({ platform }: { platform: string }) {
     switch (platform.toLowerCase()) {
@@ -33,7 +34,7 @@ export default function Footer() {
                 {/* Left Area: Brand & Contact Buttons */}
                 <div className="w-full lg:w-[240px] flex flex-col shrink-0">
                     <a href="#hero" className="mb-8 block">
-                        <img src="/images/photon-logo-white.png" alt="PER Logo" className="h-10 object-contain" />
+                        <Image src="/images/photon-logo-white.png" alt="PER Logo" width={160} height={40} className="h-10 w-auto object-contain" />
                     </a>
 
                     <p className="text-[12px] text-white/50 mb-1">© {new Date().getFullYear()} {COMPANY.name}.</p>

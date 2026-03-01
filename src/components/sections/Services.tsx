@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { SERVICES } from "@/lib/constants";
 import AnimatedEntry from "@/components/ui/AnimatedEntry";
 import ServiceCard from "@/components/ui/ServiceCard";
@@ -69,10 +70,12 @@ export default function Services() {
                                 className="group flex items-center justify-center p-1 cursor-pointer"
                                 aria-label="Previous Category"
                             >
-                                <img
+                                <Image
                                     src="/images/arrow-prev.svg"
                                     alt="Previous Category"
-                                    className="w-10 h-10 object-contain opacity-30 group-hover:opacity-100 transition-opacity"
+                                    width={40}
+                                    height={40}
+                                    className="object-contain opacity-30 group-hover:opacity-100 transition-opacity"
                                 />
                             </button>
                             <button
@@ -80,10 +83,12 @@ export default function Services() {
                                 className="group flex items-center justify-center p-1 cursor-pointer"
                                 aria-label="Next Category"
                             >
-                                <img
+                                <Image
                                     src="/images/arrow-next.svg"
                                     alt="Next Category"
-                                    className="w-10 h-10 object-contain opacity-30 group-hover:opacity-100 transition-opacity"
+                                    width={40}
+                                    height={40}
+                                    className="object-contain opacity-30 group-hover:opacity-100 transition-opacity"
                                 />
                             </button>
                         </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 export default function Stats() {
     return (
@@ -63,10 +64,11 @@ export default function Stats() {
             {/* Hero / Stats Large Image Block - Pulled near the edges with small padding */}
             <div className="w-full px-4 sm:px-6 md:px-8 mt-6 md:mt-0">
                 <div className="w-full relative h-[240px] sm:h-[300px] md:h-[360px] lg:h-[420px] overflow-hidden bg-black">
-                    <img
+                    <Image
                         src="/images/stats-image.jpg"
                         alt="Engineering Machinery Infrastructure"
-                        className="w-full h-full object-cover object-bottom"
+                        fill
+                        className="object-cover object-bottom"
                     />
                 </div>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { NAV_ITEMS } from "@/lib/constants";
 
 export default function Navbar() {
@@ -41,10 +42,12 @@ export default function Navbar() {
                         onClick={(e) => handleNavClick(e, "#hero")}
                         className="flex items-center h-full"
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                             src="/images/photon-logo-white.png"
                             alt="Photon Engineering Realm"
+                            width={160}
+                            height={40}
+                            priority
                             className={`h-8 md:h-9 lg:h-10 w-auto object-contain transition-all duration-300 ${isScrolled ? "invert contrast-200" : ""
                                 }`}
                         />

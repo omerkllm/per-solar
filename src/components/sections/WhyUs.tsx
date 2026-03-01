@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { VALUES } from "@/lib/constants";
 import AnimatedEntry from "@/components/ui/AnimatedEntry";
 
@@ -15,13 +16,13 @@ export default function WhyUs() {
             <div className="w-full h-[30vh] md:h-[35vh] bg-[#0A1118] relative flex flex-col justify-center px-4 md:px-16">
                 <div className="absolute inset-0 overflow-hidden bg-black">
                     {/* Placeholder image, ready for user image upload */}
-                    <img
+                    <Image
                         src="/images/why-us-hero.jpg"
                         alt="Why Us Banner"
-                        className="absolute inset-0 w-full h-full object-cover object-bottom opacity-80"
+                        fill
+                        className="object-cover object-bottom opacity-80"
                         onError={(e) => {
-                            // Fallback if image doesn't exist yet
-                            (e.target as HTMLImageElement).style.display = 'none';
+                            (e.target as HTMLElement).style.display = 'none';
                         }}
                     />
                 </div>
@@ -72,7 +73,7 @@ export default function WhyUs() {
 
                                 {/* Image Overlay (if point.image is provided in future) */}
                                 {point.image && (
-                                    <img src={point.image} alt={point.title} className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity z-0" />
+                                    <Image src={point.image} alt={point.title} fill className="object-cover opacity-0 group-hover:opacity-100 transition-opacity z-0" />
                                 )}
 
                                 {/* Title */}
@@ -87,7 +88,7 @@ export default function WhyUs() {
 
                                 {/* Hover Icon (Decorative Arrow) */}
                                 <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none z-10 ${point.image ? "text-white" : "text-black"}`}>
-                                    <img src="/images/arrow-next.svg" alt="Arrow" className="w-10 h-10 object-contain" />
+                                    <Image src="/images/arrow-next.svg" alt="Arrow" width={40} height={40} className="object-contain" />
                                 </div>
                             </div>
                         </AnimatedEntry>
