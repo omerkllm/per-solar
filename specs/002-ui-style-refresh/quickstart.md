@@ -1,7 +1,21 @@
-# Phase 1: Quickstart (UI Style Refresh)
+# Quickstart: QA & SEO Audit Phase
 
-To verify the UI style refresh:
-1. Run `npm run dev` to start the Next.js development server.
-2. Open `http://localhost:3000`.
-3. Visually inspect the sections (Hero, Services, Why Us, etc.) against the provided design inspiration screenshots.
-4. Verify responsiveness by resizing the browser viewport or using Chrome DevTools (320px to 2560px).
+**Feature Branch**: `002-ui-style-refresh`
+
+Follow this quickstart guide to execute the planned SEO and Bug Testing audits after reading `plan.md` and `research.md`.
+
+## Execution Steps
+
+1.  **Frontend Layout Audit**
+    - Examine all viewport breakpoints (320px up to 1440px)
+    - Fix any flexbox overflow, horizontal scrolling, or overlapping sections.
+2.  **SEO & Metadata Injection**
+    - Validate `app/layout.tsx` for proper title, description, openGraph tags, and HTML attributes.
+    - Inspect DOM to verify exactly **one** `<h1>` tag exists on the homepage.
+3.  **Code Health Check**
+    - Run `npm run lint` and verify zero errors remaining (e.g. no `<img>` warnings)
+    - Remove components that are no longer actively rendered (e.g., `Contact.tsx`) from the source code.
+4.  **Constitution Sign-off**
+    - Match final Lighthouse scores (SEO > 95, Performance > 90) against Constitution Principle I.
+    
+Proceed to generate `tasks.md` utilizing this plan via the `@[/speckit.tasks]` workflow.

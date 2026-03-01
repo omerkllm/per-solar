@@ -28,7 +28,7 @@ function SocialIcon({ platform }: { platform: string }) {
 
 export default function Footer() {
     return (
-        <footer className="bg-[#0A1118] border-t border-white/5 relative z-10 w-full text-white" aria-label="Site footer" style={{ letterSpacing: "-0.05em" }}>
+        <footer id="contact" className="bg-[#0A1118] border-t border-white/5 relative z-10 w-full text-white" aria-label="Site footer" style={{ letterSpacing: "-0.05em" }}>
             <div className="mx-auto max-w-[1700px] px-6 py-12 md:px-12 lg:px-16 flex flex-col lg:flex-row gap-12 justify-between">
 
                 {/* Left Area: Brand & Contact Buttons */}

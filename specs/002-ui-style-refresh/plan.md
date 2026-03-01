@@ -7,31 +7,28 @@
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+Implement global UI style refresh based on design inspirations without altering the fundamental structure. Following the style refresh, execute a comprehensive QA, Bug Testing, and SEO Audit across the frontend to ensure strict adherence to the project Constitution (SEO scores, semantic HTML, removal of unnecessary code).
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript (strict mode) / Node.js
+**Primary Dependencies**: Next.js 15 (App Router), Tailwind CSS, Framer Motion
+**Storage**: N/A (Static/Frontend focus)
+**Testing**: Lighthouse (SEO/Performance), Manual Visual QA, W3C Validator
+**Target Platform**: Web (Desktop, Tablet, Mobile) / Vercel Edge
+**Project Type**: Web Application
+**Performance Goals**: Core Web Vitals (LCP < 2.5s, CLS < 0.1, INP < 200ms), Lighthouse Score 90+
+**Constraints**: Strict adherence to Constitution Principles I (SEO First) and II (Premium Design). Zero hallucinations. Fix all warnings (e.g., eslint img tags).
+**Scale/Scope**: Entire frontend website (Hero, About, Services, Industries, Stats, Contact, Footer)
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [x] **Principle I (SEO and Performance First)**: The QA plan includes explicit checks for meta tags, structured data, semantic HTML5 tags (single `h1`), image alt attributes, and Lighthouse scores (SEO >= 95).
+- [x] **Principle II (Premium Design Language)**: UI styling has been updated with strict Tailwind tokens and no structure changes.
+- [x] **Principle V (Mandatory Bug Testing)**: The testing protocol will check build verification, visual rendering, responsiveness, and linting.
+- [x] **Principle VIII (Tech Stack Alignment)**: Next.js App Router rules are followed (e.g. using `next/image` over `img`, which was explicitly fixed).
 
 ## Project Structure
 

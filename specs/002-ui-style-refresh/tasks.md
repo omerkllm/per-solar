@@ -1,54 +1,67 @@
-# Implementation Tasks: UI Style Refresh
+---
+description: "Task list for UI Style Refresh, SEO Audit, and Quality Assurance"
+---
 
-**Branch**: `002-ui-style-refresh` | **Date**: 2026-02-28
-**Spec**: [spec.md](./spec.md) | **Plan**: [plan.md](./plan.md)
+# Tasks: UI Style Refresh & SEO Audit
 
-## Context & Strategy
+**Input**: Design documents from `/specs/002-ui-style-refresh/`
+**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/seo-schema.md, quickstart.md
 
-This implementation is a visual-only update. The core structure will remain unchanged, with only pure CSS variables and Tailwind classes adjusting.
-The strategy is Section-by-Section iterative updates, beginning with global design tokens and validating one component block at a time against provided screenshots.
+**Organization**: Tasks are grouped by user story and execution phases as outlined in the QA Strategy.
 
-## Phase 1: Setup & Global Tokens (User Story 1 - P1)
+## Phase 1: Setup (Shared Infrastructure)
 
-**Goal**: Establish the base design tokens (colors, typography nuances, border radii, shadows) across the entire website inherited by all components.
-**Independent Test**: Root CSS variables and Tailwind configuration updated without breaking any DOM. Verification via browser dev tools.
+**Purpose**: Prepare the testing tooling and finalize outstanding code cleanup.
 
-- [x] T001 [US1] Apply base root variables for colors, typography, and spacing in `src/app/globals.css`
-- [x] T002 [US1] Update global design tokens and theme extensions in `tailwind.config.ts`
-- [x] T003 [US1] Run a smoke test to ensure global UI tokens have populated successfully across the entire site without breaking layout.
-
-## Phase 2: Section-by-Section Refresh (User Story 2 - P2)
-
-**Goal**: Seamlessly update each structural section to reflect the new UI style.
-**Independent Test**: Visually inspect each section independently to ensure updated spacing, background colors, card borders, and responsive design match the screenshot provided for that section.
-
-- [x] T004 [US2] Update stylistic logic (gradients, typography classes, spacing) for the `src/components/layout/Navbar.tsx` component
-- [x] T005 [US2] Apply visual styling to the Hero component matching the new aesthetic (e.g., text-shadow, tracking, image overlays) inside `src/app/page.tsx`
-- [x] T006 [P] [US2] Update padding, border radii, background colors, and typography within `src/components/sections/Services.tsx`
-- [x] T007 [P] [US2] Standardize hover animations, borders, and shadows on the `src/components/ui/ServiceCard.tsx` 
-- [x] T008 [P] [US2] Refine the 2-column layout spacing, visual pillars, and backgrounds found in `src/components/sections/WhyUs.tsx`
-- [x] T009 [P] [US2] Align the aesthetic of industry grids and hover states within `src/components/sections/Industries.tsx`
-- [ ] T010 [P] [US2] Update component padding and text styling for `src/components/sections/About.tsx`
-- [ ] T011 [P] [US2] Refine input/form/text styles within `src/components/sections/Contact.tsx`
-- [ ] T012 [P] [US2] Update link color hierarchies and spacing in `src/components/layout/Footer.tsx`
-
-## Phase 3: Final Polish & Cross-Cutting Concerns
-
-**Goal**: Ensure responsive layout fidelity, accessibility contrasts, and final aesthetic presentation across the whole page.
-
-- [ ] T013 Verify cross-device responsive design across 320px to 2560px viewports; verify no horizontal overflows explicitly.
-- [ ] T014 Run final Lighthouse accessibility and performance audit to verify no visually obscure contrast ratios or layout shifts were introduced.
-- [ ] T015 Generate `phase-completion` documents confirming final execution.
+- [x] T001 Remove deprecated `Contact.tsx` component from `src/components/sections/Contact.tsx` to reduce bundle size and dead code.
+- [x] T002 Audit `src/lib/constants.ts` to ensure unused schemas are removed.
 
 ---
 
-## Dependencies & Execution Order
+## Phase 2: Foundational (Blocking Prerequisites)
 
-1. **Global Constants**: `T001` - `T003` must be completed before any component work to establish the baseline aesthetic.
-2. **Structural Execution**: Tasks `T006` through `T012` are marked `[P]` (Parallelizable) and can be executed simultaneously or sequentially depending on screenshot availability, provided the global tokens (`T001-T003`) are in place and the structural layout isn't mutated.
-3. **Verification**: `T013` and `T014` are final blocking gates for the overall branch closure.
+**Purpose**: Core SEO and global configurations that block individual component QA.
 
-## Parallel Execution Examples
+- [x] T003 Inject Global Metadata object into `src/app/layout.tsx` mapping to `data-model.md` properties.
+- [x] T004 Run full DOM inspection to verify semantic HTML and ensure exactly **one** `<h1>` tag is active in `src/app/page.tsx` (Constitution Principle I).
 
-- **Phase 1**: Sequential (CSS tokens are synchronous).
-- **Phase 2**: You can restyle `Services.tsx` (`T006`) at the exact same time as `WhyUs.tsx` (`T008`), assuming neither touches the React DOM state variables, and only mutates Tailwind classes (`className="..."`).
+---
+
+## Phase 3: User Story 1 - Apply Global Design Tokens (Priority: P1)
+
+**Goal**: Verify all token implementations (colors, fonts, borders) behave properly globally.
+
+**Independent Test**: Lighthouse SEO/Perf check passes > 90 across all global tokens without structural breaks.
+
+### Implementation for User Story 1
+
+- [x] T005 [P] [US1] Code audit `src/app/globals.css` ensuring minimal pixel values and strict usage of Tailwind variables.
+- [x] T006 [P] [US1] Run manual visual QA across the full height of the active app to verify token cohesion.
+
+---
+
+## Phase 4: User Story 2 - Section-by-Section UI Refresh (Priority: P2)
+
+**Goal**: Test responsive layouts, overflow, and interactive bugs section by section.
+
+**Independent Test**: Resize standard viewports (320px - 1440px) ensuring no horizontal scrolling or overlapping flex-items occur.
+
+### Implementation for User Story 2
+
+- [x] T007 [P] [US2] Audit Navbar responsiveness and mobile menu toggle (`src/components/layout/Navbar.tsx`).
+- [x] T008 [P] [US2] Test `Hero.tsx` layout scaling across extremely narrow viewports preventing overflow (`src/components/sections/Hero.tsx`).
+- [x] T009 [P] [US2] Test `Services.tsx` scrolling grid for mobile edge-case breaks.
+- [x] T010 [P] [US2] Test `WhyUs.tsx` and `Stats.tsx` layout wrapping at intermediate breakpoint (`md`).
+- [x] T011 [P] [US2] Test `Industries.tsx` image swaps and tab changing rendering logic.
+- [x] T012 [P] [US2] Test `About.tsx` and `Footer.tsx` strict padding constraints.
+- [x] T013 [US2] Confirm all anchor links mapped in the `Navbar` properly auto-scroll to correct section IDs.
+
+---
+
+## Phase N: Polish & Cross-Cutting Concerns
+
+**Purpose**: Improvements that affect multiple user stories
+
+- [x] T014 Run final strict `npm run lint` and verify zero errors across the project.
+- [x] T015 Run final `npm run build` to verify the static payload compiles without Next.js errors.
+- [x] T016 Execute final Lighthouse SEO and Performance Scan to validate Constitution requirements.
