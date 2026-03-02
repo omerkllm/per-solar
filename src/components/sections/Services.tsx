@@ -95,7 +95,7 @@ export default function Services() {
                     </div>
 
                     {/* RIGHT COLUMN: Scrolling Service Grid */}
-                    <div className="w-full lg:w-[60%] xl:w-[65%] relative z-10 flex flex-col min-h-[40vh] lg:min-h-[60vh] pl-0 lg:pl-12 pr-4 md:pr-12 lg:pr-16 pt-6 lg:pt-10">
+                    <div className="w-full lg:w-[60%] xl:w-[65%] relative z-10 flex flex-col min-h-[40vh] lg:min-h-[60vh] pl-0 lg:pl-6 pr-4 md:pr-8 lg:pr-8 pt-6 lg:pt-10">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 content-start border-l border-t border-black/10">
                             {activeServices.map((service, index) => (
                                 <AnimatedEntry key={`${activeCategory}-${service.id}`} delay={index * 50} className="h-full">

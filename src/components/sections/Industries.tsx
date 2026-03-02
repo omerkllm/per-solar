@@ -50,7 +50,7 @@ export default function Industries() {
                 <div className="w-full lg:w-[55%] xl:w-[60%] flex flex-col py-10 px-6 lg:py-16 lg:px-10 xl:px-12 z-10">
 
                     {/* Header Row */}
-                    <AnimatedEntry className="flex justify-between items-start w-full mb-6 lg:mb-8">
+                    <AnimatedEntry className="flex justify-between items-start w-full mb-4 lg:mb-6">
                         <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.5rem] leading-[0.9] font-normal text-black" style={{ letterSpacing: "-0.08em" }}>
                             Industries We<br />Serve
                         </h2>
@@ -61,7 +61,7 @@ export default function Industries() {
                     </AnimatedEntry>
 
                     {/* Dynamic Details Block */}
-                    <div className="flex-grow flex flex-col justify-end w-full border-t border-black/10 pt-4 mt-auto">
+                    <div className="flex flex-col w-full border-t border-black/10 pt-4 mt-2 lg:pt-6 lg:mt-4">
                         <span className="text-[10px] uppercase tracking-widest font-semibold mb-2 text-black/50">
                             Industry Focus
                         </span>
@@ -98,7 +98,7 @@ export default function Industries() {
                 </div>
 
                 {/* Right Side: Image */}
-                <div className="w-full lg:w-[45%] xl:w-[40%] h-[400px] lg:h-auto lg:min-h-[75vh] relative border-l border-black/10 flex-grow bg-[#EAECEF]">
+                <div className="w-full lg:w-[45%] xl:w-[40%] h-[400px] lg:h-auto lg:min-h-[60vh] relative border-l border-black/10 flex-grow bg-[#EAECEF]">
                     <AnimatedEntry key={`img-${activeIndustry.id}`} className="absolute inset-0 w-full h-full">
                         <Image
                             src={`/images/industry-${activeIndustry.id}.jpg`}
